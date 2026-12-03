@@ -77,7 +77,8 @@ reemplace el PDF manteniendo el mismo nombre, ajuste el `updatedAt`
 (`src/content/site.ts`) y publique por PR a `main` tras `npm run check` y
 `npm run build`. El sitio lo muestra como "Actualizado al <fecha>".
 
-**Desde 2027, automático** para Instrumentos Públicos y Registro de Comercio:
+**Desde 2027, automático** para Instrumentos Públicos, Registro de Comercio e
+Instrumentos Protocolizados:
 un job mensual de notIA sube los PDF acumulados del año al bucket público
 `INDICES_BUCKET_URL` (`https://storage.googleapis.com/notia-indices-publicos`)
 junto con `manifest.json`. Una tarjeta cuyo `href` apunta al bucket toma su
@@ -89,14 +90,17 @@ bucket, el sitio no lo consulta.
 del 1 de febrero):**
 
 1. Agregue en `transparencia.documents` las tarjetas 2027 de Instrumentos
-   Públicos y Registro de Comercio con `href`
-   `` `${INDICES_BUCKET_URL}/instrumentos-publicos-2027.pdf` `` y
-   `` `${INDICES_BUCKET_URL}/ind-com-2027.pdf` `` y un `updatedAt` inicial.
-   Apuntar al bucket es lo que activa la fecha desde `manifest.json`.
-2. Deje las tarjetas 2026 como PDF manuales finales en `public/docs/`.
-3. Instrumentos Protocolizados sigue manual (su repertorio se lleva a mano y
-   notIA no tiene esos datos): agregue `instrumentos-protocolizados-2027.pdf`
-   en `public/docs/` como en 2026.
+   Públicos, Registro de Comercio e Instrumentos Protocolizados con `href`
+   `` `${INDICES_BUCKET_URL}/instrumentos-publicos-2027.pdf` ``,
+   `` `${INDICES_BUCKET_URL}/ind-com-2027.pdf` `` y
+   `` `${INDICES_BUCKET_URL}/instrumentos-protocolizados-2027.pdf` `` y un
+   `updatedAt` inicial. Apuntar al bucket es lo que activa la fecha desde
+   `manifest.json`.
+2. Deje las tarjetas 2026 como PDF manuales finales en `public/docs/`. En
+   Instrumentos Protocolizados, 2026 sigue siendo el libro manuscrito escaneado:
+   notIA no tiene enero a junio, y los protocolizados anteriores no tienen
+   páginas ni requirente. El PDF de 2027 lo genera notIA (notia PR #53), con el
+   requirente abreviado: primer nombre y apellido paterno, o razón social.
 
 **Respaldo manual** (si el job falla): suba el PDF a `public/docs/`, apunte el
 `href` de esa entrada al archivo local, ajuste `updatedAt` y publique por PR.
