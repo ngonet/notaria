@@ -190,11 +190,11 @@ export const site = {
   url: "https://notariamelipilla.cl",
 
   announcement: {
-    id: "aviso-17-septiembre-2026",
+    id: "aviso-fiestas-fin-de-ano-2026",
     title: "Aviso importante",
-    body: "Horario de atención el día 17 de septiembre será de forma excepcional desde las 8:00 hasta las 15:00 hrs.",
+    body: "Los sábados 26 de diciembre de 2026 y 2 de enero de 2027 la notaría permanecerá cerrada por las fiestas de fin de año. ¡Les deseamos una feliz Navidad y un próspero Año Nuevo!",
     closeLabel: "Cerrar",
-    activeUntil: "2026-09-17",
+    activeUntil: "2027-01-02",
   } satisfies AnnouncementModal,
 
   nav: [
