@@ -37,11 +37,29 @@ function render(): string {
   const { id, title, body, closeLabel } = site.announcement;
 
   return `
-    <div role="region" aria-label="${title}" data-announcement data-announcement-id="${id}" class="border-b border-notice-line bg-notice text-ink">
-      <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-3 gap-y-1 px-6 py-2.5">
-        <strong class="text-xs font-semibold uppercase tracking-[0.12em] text-notice-ink">${title}</strong>
-        <span class="flex-[1_1_300px]">${highlightTimes(body)}</span>
-        <button type="button" data-announcement-close class="inline-flex min-h-11 items-center px-3.5 font-semibold text-notice-ink underline underline-offset-2 transition hover:no-underline">${closeLabel}</button>
+    <div data-announcement data-announcement-id="${id}" class="fixed inset-0 z-50 grid place-items-center px-4 py-8">
+      <button
+        type="button"
+        data-announcement-overlay
+        tabindex="-1"
+        aria-label="${closeLabel}"
+        class="absolute inset-0 bg-dark/70"
+      ></button>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="announcement-title"
+        class="relative z-10 flex max-h-[80vh] w-full max-w-xl flex-col overflow-hidden rounded-card border border-line bg-surface shadow-xl"
+      >
+        <header class="flex items-start justify-between gap-4 border-b border-line-soft px-6 py-5">
+          <h2 id="announcement-title" class="text-xl leading-tight text-ink md:text-2xl">${title}</h2>
+          <button
+            type="button"
+            data-announcement-close
+            class="inline-flex min-h-11 shrink-0 items-center rounded-[10px] bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-dark"
+          >${closeLabel}</button>
+        </header>
+        <p class="overflow-auto p-5 text-ink md:p-6">${highlightTimes(body)}</p>
       </div>
     </div>
   `;
@@ -52,16 +70,35 @@ export function mountAnnouncementModal(root: HTMLElement): void {
 
   if (isExpired(activeUntil) || isDismissed(id)) return;
 
+  const previouslyFocused = document.activeElement;
   root.innerHTML = render();
 
   const closeButton = root.querySelector<HTMLButtonElement>(
     "[data-announcement-close]",
   );
 
-  const closeBanner = (): void => {
+  const closeModal = (): void => {
+    document.removeEventListener("keydown", handleKeydown);
+    document.body.classList.remove("overflow-hidden");
     root.replaceChildren();
     markDismissed(id);
+    if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
   };
 
-  closeButton?.addEventListener("click", closeBanner);
+  const handleKeydown = (event: KeyboardEvent): void => {
+    if (event.key === "Escape") {
+      closeModal();
+    } else if (event.key === "Tab") {
+      event.preventDefault();
+      closeButton?.focus();
+    }
+  };
+
+  closeButton?.addEventListener("click", closeModal);
+  root
+    .querySelector("[data-announcement-overlay]")
+    ?.addEventListener("click", closeModal);
+  document.body.classList.add("overflow-hidden");
+  document.addEventListener("keydown", handleKeydown);
+  closeButton?.focus();
 }
