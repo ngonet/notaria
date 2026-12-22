@@ -192,7 +192,7 @@ export const site = {
   announcement: {
     id: "aviso-fiestas-fin-de-ano-2026",
     title: "Aviso importante",
-    body: "Los sábados 26 de diciembre de 2026 y 2 de enero de 2027 la notaría permanecerá cerrada por las fiestas de fin de año. ¡Les deseamos una feliz Navidad y un próspero Año Nuevo!",
+    body: "Los sábados 26 de diciembre de 2026 y 2 de enero de 2027 la notaría permanecerá cerrada.\n¡Les deseamos una feliz Navidad y un próspero Año Nuevo!",
     closeLabel: "Cerrar",
     activeUntil: "2027-01-02",
   } satisfies AnnouncementModal,

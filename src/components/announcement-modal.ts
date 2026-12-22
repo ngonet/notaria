@@ -59,7 +59,7 @@ function render(): string {
             class="inline-flex min-h-11 shrink-0 items-center rounded-[10px] bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-dark"
           >${closeLabel}</button>
         </header>
-        <p class="overflow-auto p-5 text-ink md:p-6">${highlightTimes(body)}</p>
+        <p class="overflow-auto whitespace-pre-line p-5 text-ink md:p-6">${highlightTimes(body)}</p>
       </div>
     </div>
   `;
