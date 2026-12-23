@@ -607,7 +607,7 @@ export const site = {
       escrituras: "Escrituras públicas",
       comercio: "Comercio",
     },
-    repertorioLabel: "N° de repertorio",
+    repertorioLabel: "N° de repertorio (número-año, ej.: 1234-2026)",
     numeroProtocolizadoLabel: "N° protocolizado",
     privacySummary: "Protección de datos personales",
     comparecientesLabel: "Comparecientes",
