@@ -574,18 +574,18 @@ export const site = {
       {
         title: "Índice Registro de Comercio 2026",
         description:
-          "Índice anual del Registro de Comercio de Melipilla correspondiente a 2026, con las inscripciones de constituciones, modificaciones y actas.",
+          "Índice anual del Registro de Comercio de Melipilla correspondiente a 2026, con las inscripciones de constituciones, modificaciones y actas. Octubre y noviembre se encuentran al final del documento.",
         href: "/docs/comercio/ind-com-2026.pdf",
         label: "Ver índice 2026",
-        updatedAt: "2026-10-23",
+        updatedAt: "2026-12-28",
       },
       {
         title: "Índice de Instrumentos Públicos 2026",
         description:
-          "Índice de instrumentos públicos de Notaría Martínez correspondiente a 2026, disponible para consulta pública.",
+          "Índice de instrumentos públicos de Notaría Martínez correspondiente a 2026, disponible para consulta pública. Octubre y noviembre se encuentran al final del documento.",
         href: "/docs/instrumentos-publicos-2026.pdf",
         label: "Ver índice de instrumentos públicos",
-        updatedAt: "2026-10-28",
+        updatedAt: "2026-12-28",
       },
       {
         title: "Repertorio de Instrumentos Protocolizados 2026",
